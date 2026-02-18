@@ -105,10 +105,9 @@ Planned enhancements:
 ## **📚 Wiki Contents**
 
 - **Home**
-- **Getting Started**  
+- **Quant Pricing Lab** 
 - **Monte Carlo Engine**  
 - **Stochastic Processes**  
 - **Payoffs**  
 - **Variance Reduction**  
-- **Testing & Validation**  
-- **Roadmap**  
+- **Testing & Validation**    
