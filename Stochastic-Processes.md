@@ -40,45 +40,60 @@ This separation of concerns keeps the codebase clean and extensible.
 
 ---
 
-## **📈 Geometric Brownian Motion (GBM)**
+Absolutely — here is the same section rewritten with **Unicode math**, clean and readable directly in a GitHub Wiki (no LaTeX required).
 
-The first implemented process is the **Geometric Brownian Motion**, the standard model for equity prices under the Black–Scholes framework.
+---
 
-### **Model Dynamics**
+## **Geometric Brownian Motion (GBM)**
+
+The first implemented stochastic process is the **Geometric Brownian Motion**, the standard model for equity prices under the Black–Scholes framework.
+
+---
+
+## **Model Dynamics**
 
 GBM follows the stochastic differential equation:
 
-\[
-dS_t = r S_t\, dt + \sigma S_t\, dW_t
-\]
+```
+dSₜ = r·Sₜ·dt + σ·Sₜ·dWₜ
+```
 
 where:
 
-- \( S_t \) is the asset price  
-- \( r \) is the risk‑free rate  
-- \( \sigma \) is volatility  
-- \( W_t \) is a Wiener process  
+- **Sₜ** — asset price at time *t*  
+- **r** — risk‑free rate  
+- **σ** — volatility  
+- **Wₜ** — Wiener process (Brownian motion)
 
-### **Discrete-Time Simulation**
+---
 
-The discretized update rule is:
+## **Discrete‑Time Simulation**
 
-\[
-S_{t+\Delta t} = S_t \exp\left( (r - \tfrac{1}{2}\sigma^2)\Delta t + \sigma \sqrt{\Delta t}\, Z \right)
-\]
+The Euler–Maruyama discretization used in the project is:
+
+```
+Sₜ₊Δₜ = Sₜ · exp( (r − ½·σ²)·Δt + σ·√Δt · Z )
+```
+
+where:
+
+- **Δt** — time step  
+- **Z** — standard normal random variable  
 
 This formulation ensures:
 
-- Lognormal distribution of prices  
-- Positivity of the asset price  
-- Compatibility with analytical Black–Scholes formulas  
+- Lognormal distribution of simulated prices  
+- Guaranteed positivity of the asset price  
+- Full compatibility with Black–Scholes analytical formulas  
 
-### **Features**
+---
 
-- Supports externally supplied `Z` for antithetic variates  
-- Efficient vectorized implementation  
-- Deterministic initial value \( S_0 \)  
-- Stable for small and large time steps  
+## **Features**
+
+- Accepts externally supplied **Z** (enables antithetic variates)  
+- Fully vectorized for efficient simulation  
+- Deterministic initial value **S₀**  
+- Numerically stable for both small and large time steps  
 
 ---
 
