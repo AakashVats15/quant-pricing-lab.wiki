@@ -105,7 +105,6 @@ Planned enhancements:
 ## **📚 Wiki Contents**
 
 - **Home**
-- **Quant Pricing Lab** 
 - **Monte Carlo Engine**  
 - **Stochastic Processes**  
 - **Payoffs**  
